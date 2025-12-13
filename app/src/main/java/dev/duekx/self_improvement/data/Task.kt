@@ -4,5 +4,5 @@ data class Task(
     val id: String,
     val title: String,
     val xpReward: Int,
-    val isCompleted: Boolean = false,
+    var isCompleted: Boolean = false,
 )

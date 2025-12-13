@@ -19,7 +19,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import dev.duekx.self_improvement.data.Task
 import dev.duekx.self_improvement.data.User
 import dev.duekx.self_improvement.ui.theme.SelfimprovementTheme
 
@@ -42,35 +41,6 @@ fun SelfImprovementApp() {
             level = 7,
             xp = 450,
             completedTasks = listOf("task1", "task2")
-        )
-    }
-
-    val tasks = remember {
-        listOf(
-            Task(
-                id = "task1",
-                title = "Morning Meditation",
-                xpReward = 15,
-                isCompleted = true,
-            ),
-            Task(
-                id = "task2",
-                title = "Read for 30 minutes",
-                xpReward = 25,
-                isCompleted = true,
-            ),
-            Task(
-                id = "task3",
-                title = "Workout",
-                xpReward = 40,
-                isCompleted = false,
-            ),
-            Task(
-                id = "task4",
-                title = "Practice Gratitude",
-                xpReward = 10,
-                isCompleted = false,
-            )
         )
     }
 
@@ -104,7 +74,7 @@ fun SelfImprovementApp() {
                     }
                 }
 
-                TaskList(tasks = tasks)
+                TaskList(TaskRepositoryStub())
             }
         }
     }

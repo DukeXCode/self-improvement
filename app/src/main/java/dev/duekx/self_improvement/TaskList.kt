@@ -8,17 +8,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import dev.duekx.self_improvement.data.Task
+import dev.duekx.self_improvement.data.TaskRepository
 
 @Composable
-fun TaskList(tasks: List<Task>) {
+fun TaskList(taskRepository: TaskRepository) {
     LazyColumn(
-        modifier = Modifier.Companion.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        items(tasks) { task ->
-            TaskItem(task = task)
+        items(items = taskRepository.getAllTasks()) { task ->
+            TaskItem(task, taskRepository)
         }
     }
 }

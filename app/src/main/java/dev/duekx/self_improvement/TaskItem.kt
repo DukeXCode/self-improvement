@@ -1,5 +1,6 @@
 package dev.duekx.self_improvement
 
+import android.util.Log
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,60 +25,70 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.duekx.self_improvement.data.Task
+import dev.duekx.self_improvement.data.TaskRepository
+
+private val tag = "TaskItem"
 
 @Composable
-fun TaskItem(task: Task) {
+fun TaskItem(task: Task, taskRepository: TaskRepository) {
+
+
     Card(
-        modifier = Modifier.Companion.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (task.isCompleted) Color(0xFFE8F5E9) else Color.Companion.White
+            containerColor = if (task.isCompleted) Color(0xFFE8F5E9) else Color.White
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         onClick = { /* Handle task click */ }
     ) {
         Row(
-            modifier = Modifier.Companion
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            verticalAlignment = Alignment.Companion.CenterVertically
+            verticalAlignment = Alignment.CenterVertically
         ) {
             // Checkbox
             IconButton(
-                onClick = { /* Toggle completion */ },
-                modifier = Modifier.Companion.size(32.dp)
+                onClick = { handleTaskCompletion(task, taskRepository) },
+                modifier = Modifier.size(32.dp)
             ) {
                 Icon(
                     imageVector = if (task.isCompleted) Icons.Filled.CheckCircle else Icons.Default.Check,
                     contentDescription = "Complete task",
-                    tint = if (task.isCompleted) Color(0xFF4CAF50) else Color.Companion.Gray,
-                    modifier = Modifier.Companion.size(32.dp)
+                    tint = if (task.isCompleted) Color(0xFF4CAF50) else Color.Gray,
+                    modifier = Modifier.size(32.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.Companion.width(16.dp))
+            Spacer(modifier = Modifier.width(16.dp))
 
             // Task info
-            Column(modifier = Modifier.Companion.weight(1f)) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = task.title,
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.Companion.Medium,
-                    color = if (task.isCompleted) Color.Companion.Gray else Color.Companion.Black
+                    fontWeight = FontWeight.Medium,
+                    color = if (task.isCompleted) Color.Gray else Color.Black
                 )
             }
 
             // XP Reward
             Column(
-                horizontalAlignment = Alignment.Companion.End
+                horizontalAlignment = Alignment.End
             ) {
                 Text(
                     text = "+${task.xpReward} XP",
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.Companion.Bold,
-                    color = Color(0xFFFFD700)
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black
                 )
             }
         }
     }
+}
+
+private fun handleTaskCompletion(task: Task, repo: TaskRepository) {
+    repo.completeTask(task.id)
+    Log.d(tag, "new task ${repo.getTaskById(task.id)}")
 }
