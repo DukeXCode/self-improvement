@@ -4,23 +4,23 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
 import dev.duekx.self_improvement.data.Task
+import dev.duekx.self_improvement.data.User
 import dev.duekx.self_improvement.ui.theme.SelfimprovementTheme
 
 class MainActivity : ComponentActivity() {
@@ -28,55 +28,84 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            SelfimprovementTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 15.dp, vertical = 30.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        Tasks(
-                            tasks = listOf(Task("", "Task 1", 1), Task("", "Task jfhdusdjghjsdgbhjsdghsjikgfjh", 1)),
+            SelfImprovementApp()
+        }
+    }
+}
+
+@Composable
+fun SelfImprovementApp() {
+    val user = remember {
+        User(
+            id = "user1",
+            username = "Alex",
+            level = 7,
+            xp = 450,
+            completedTasks = listOf("task1", "task2")
+        )
+    }
+
+    val tasks = remember {
+        listOf(
+            Task(
+                id = "task1",
+                title = "Morning Meditation",
+                xpReward = 15,
+                isCompleted = true,
+            ),
+            Task(
+                id = "task2",
+                title = "Read for 30 minutes",
+                xpReward = 25,
+                isCompleted = true,
+            ),
+            Task(
+                id = "task3",
+                title = "Workout",
+                xpReward = 40,
+                isCompleted = false,
+            ),
+            Task(
+                id = "task4",
+                title = "Practice Gratitude",
+                xpReward = 10,
+                isCompleted = false,
+            )
+        )
+    }
+
+    var selectedTab by remember { mutableIntStateOf(0) }
+    val tabs = listOf("Daily", "Weekly", "All")
+
+    SelfimprovementTheme {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            bottomBar = {
+                BottomNavigationBar()
+            }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .background(Color(0xFFF5F7FA))
+            ) {
+                // Header with user profile
+                UserProfileHeader(user = user)
+
+                // Tab bar
+                TabRow(selectedTabIndex = selectedTab) {
+                    tabs.forEachIndexed { index, title ->
+                        Tab(
+                            selected = selectedTab == index,
+                            onClick = { selectedTab = index },
+                            text = { Text(title) }
                         )
                     }
                 }
+
+                TaskList(tasks = tasks)
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Composable
-fun Tasks(tasks: List<Task>) {
-    Text(text = "Tasks", fontSize = 20.sp)
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(15.dp)
-    ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            tasks.forEach { Text(it.title) }
-        }
-        Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            tasks.forEach { Text("${it.xpReward} XP") }
-        }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SelfimprovementTheme {
-        Greeting("Android")
     }
 }
